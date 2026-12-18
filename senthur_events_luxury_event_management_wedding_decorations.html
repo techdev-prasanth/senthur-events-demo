@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Senthur Events – Luxury event management, mandap & wedding decorations, receptions, engagements, and celebrations in Erode, Tamil Nadu, India." />
+  <meta name="keywords" content="Senthur Events, wedding decorations Erode, event management Tamil Nadu, stage decorations, floral mandap, Vairapalayam Erode" />
+  <title>Senthur Events | Luxury Wedding &amp; Event Decorations in Erode</title>
+
+  <!-- Google Fonts: Great Vibes (script), Cormorant Garamond (editorial serif), Plus Jakarta Sans (sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FFFDF8',
+            champagne: '#C49A5A',
+            antique: '#A77B45',
+            terracotta: '#A63F25',
+            burnt: '#D65B32',
+            beige: '#F3EDE3',
+            espresso: '#49352B',
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --ivory: #FFFDF8;
+      --champagne: #C49A5A;
+      --antique: #A77B45;
+      --terracotta: #A63F25;
+      --burnt: #D65B32;
+      --beige: #F3EDE3;
+      --espresso: #49352B;
+    }
+
+    body {
+      background-color: var(--ivory);
+      color: var(--espresso);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle editorial paper/linen texture for beige sections */
+    .bg-textured-beige {
+      background-color: var(--beige);
+      background-image:
+        radial-gradient(rgba(196, 154, 90, 0.14) 1px, transparent 0),
+        radial-gradient(rgba(73, 53, 43, 0.05) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    /* Brush-stroke frame masks */
+    .brush-mask-left {
+      clip-path: polygon(3% 2%, 96% 0%, 100% 18%, 97% 88%, 93% 99%, 4% 97%, 0% 76%, 2% 28%);
+    }
+
+    .brush-card-arch {
+      border-radius: 130px 130px 24px 24px;
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 7s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .animate-float-slow {
+        animation: none !important;
+      }
+    }
+
+    /* Hide scrollbar on horizontal carousels while keeping swipe */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Responsive Masonry Grid for Gallery */
+    .masonry-grid {
+      column-count: 1;
+      column-gap: 1.5rem;
+    }
+    @media (min-width: 640px) {
+      .masonry-grid { column-count: 2; }
+    }
+    @media (min-width: 1024px) {
+      .masonry-grid { column-count: 3; }
+    }
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Active nav underline indicator */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -6px;
+      width: 0;
+      height: 1.5px;
+      background: #C49A5A;
+      transform: translateX(-50%);
+      transition: width 0.28s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-espresso selection:bg-champagne/30 selection:text-espresso">
+
+  <!-- =====================================================================
+       SECTION 1: SLIM STICKY HEADER / NAVIGATION
+       ===================================================================== -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-transparent text-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo (Left) -->
+      <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <span class="w-10 h-10 rounded-full border border-champagne/80 flex items-center justify-center bg-espresso/30 backdrop-blur-sm group-hover:border-champagne transition">
+          <svg class="w-5 h-5 text-champagne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M12 3L14.8 8.8L21 9.6L16.4 14L17.6 20.2L12 17.1L6.4 20.2L7.6 14L3 9.6L9.2 8.8L12 3Z" />
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <span class="font-serif text-lg sm:text-xl tracking-[0.14em] uppercase font-semibold block">Senthur Events</span>
+          <span class="text-[10px] tracking-[0.26em] uppercase text-champagne block">Erode &bull; Tamil Nadu</span>
+        </div>
+      </button>
+
+      <!-- Center Navigation (Desktop) -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-8 text-sm font-medium tracking-wide">
+        <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-link active py-1">Home</button>
+        <button type="button" data-nav="about" onclick="navigateTo('about')" class="nav-link py-1">About Us</button>
+        <button type="button" data-nav="gallery" onclick="navigateTo('gallery')" class="nav-link py-1">Our Gallery</button>
+        <button type="button" data-nav="availability" onclick="navigateTo('availability')" class="nav-link py-1">Availability</button>
+        <button type="button" data-nav="contact" onclick="navigateTo('contact')" class="nav-link py-1">Contact Us</button>
+      </nav>
+
+      <!-- Right Call Now Button + Mobile Drawer Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="tel:+919578547696" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-champagne hover:bg-antique text-ivory text-xs font-semibold tracking-wider uppercase shadow-md transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span>Call Now</span>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" onclick="toggleMobileDrawer(true)" class="lg:hidden p-2.5 rounded-full border border-champagne/50 hover:bg-champagne/20 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-drawer" class="fixed inset-0 z-[60] hidden" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div onclick="toggleMobileDrawer(false)" class="absolute inset-0 bg-espresso/70 backdrop-blur-sm"></div>
+    <aside class="relative ml-auto w-80 max-w-[85vw] h-full bg-ivory text-espresso p-7 flex flex-col justify-between shadow-2xl border-l border-champagne/30">
+      <div>
+        <div class="flex items-center justify-between pb-6 border-b border-champagne/25">
+          <div>
+            <p class="font-serif text-xl font-semibold tracking-wider uppercase">Senthur Events</p>
+            <p class="text-xs text-antique tracking-widest uppercase">Erode, Tamil Nadu</p>
+          </div>
+          <button type="button" aria-label="Close menu" onclick="toggleMobileDrawer(false)" class="p-2 rounded-full hover:bg-beige">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+        <nav class="mt-6 flex flex-col gap-2 text-base font-medium">
+          <button type="button" data-nav="home" onclick="navigateTo('home'); toggleMobileDrawer(false)" class="text-left px-4 py-3 rounded-xl hover:bg-beige transition">Home</button>
+          <button type="button" data-nav="about" onclick="navigateTo('about'); toggleMobileDrawer(false)" class="text-left px-4 py-3 rounded-xl hover:bg-beige transition">About Us</button>
+          <button type="button" data-nav="gallery" onclick="navigateTo('gallery'); toggleMobileDrawer(false)" class="text-left px-4 py-3 rounded-xl hover:bg-beige transition">Our Gallery</button>
+          <button type="button" data-nav="availability" onclick="navigateTo('availability'); toggleMobileDrawer(false)" class="text-left px-4 py-3 rounded-xl hover:bg-beige transition">Availability</button>
+          <button type="button" data-nav="contact" onclick="navigateTo('contact'); toggleMobileDrawer(false)" class="text-left px-4 py-3 rounded-xl hover:bg-beige transition">Contact Us</button>
+        </nav>
+      </div>
+      <div class="space-y-3 pt-6 border-t border-champagne/25">
+        <a href="tel:+919578547696" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full bg-terracotta text-ivory text-sm font-semibold">
+          Call +91 95785 47696
+        </a>
+        <a id="drawer-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full border border-champagne text-espresso text-sm font-semibold hover:bg-beige">
+          WhatsApp Inquiry
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =====================================================================
+       MAIN CLIENT-SIDE VIEW CONTAINER
+       ===================================================================== -->
+  <main id="app-root">
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <section id="page-home" class="page-view">
+      <!-- 1. Layered Editorial Hero Banner -->
+      <div class="relative min-h-[92vh] flex items-center overflow-hidden bg-gradient-to-br from-[#5A1E11] via-terracotta to-burnt text-ivory pt-20">
+        <!-- Background Event Photography with Parallax -->
+        <img
+          data-parallax
+          src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=85"
+          alt="Luxury wedding stage and floral decoration setup"
+          onerror="applyImageFallback(this, 'Senthur Events Mandap')"
+          class="absolute inset-0 w-full h-full object-cover opacity-35 mix-blend-luminosity scale-105"
+        />
+        <!-- Terracotta / Golden Editorial Gradient Wash -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#4A170D]/95 via-terracotta/80 to-burnt/55"></div>
+
+        <!-- SVG Decorative Brush-Stroke Flourishes -->
+        <svg class="pointer-events-none absolute -top-10 right-0 w-[520px] max-w-full text-champagne/20 animate-float-slow" viewBox="0 0 600 320" fill="currentColor" aria-hidden="true">
+          <path d="M24 140C140 60 280 180 420 90C495 42 555 72 588 122C540 198 430 235 310 198C198 164 115 265 18 228C-4 218 4 154 24 140Z" />
+        </svg>
+        <svg class="pointer-events-none absolute bottom-0 left-0 w-full h-24 text-ivory" viewBox="0 0 1440 120" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+          <path d="M0,64 C280,120 560,10 880,68 C1140,115 1310,45 1440,78 L1440,120 L0,120 Z" />
+        </svg>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 grid lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Editorial Typography -->
+          <div class="lg:col-span-7 space-y-6">
+            <p class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ivory/15 border border-champagne/40 text-xs tracking-[0.22em] uppercase text-beige">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+              Erode&rsquo;s Bespoke Event Atelier
+            </p>
+            <h1 class="font-script text-5xl sm:text-6xl lg:text-7xl text-ivory leading-[1.12] drop-shadow-sm">
+              Creating Memories, Designing Celebrations
+            </h1>
+            <p class="font-serif text-xl sm:text-2xl text-beige/95 italic max-w-2xl leading-relaxed">
+              From beautiful wedding decorations to unforgettable celebrations, we transform your special moments into extraordinary experiences.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <button type="button" onclick="navigateTo('gallery')" class="px-7 py-3.5 rounded-full bg-champagne hover:bg-antique text-ivory text-sm font-semibold tracking-wide shadow-lg transition">
+                Explore Our Gallery
+              </button>
+              <button type="button" onclick="navigateTo('availability')" class="px-7 py-3.5 rounded-full border border-ivory/75 hover:bg-ivory hover:text-espresso text-ivory text-sm font-semibold tracking-wide transition">
+                Book Your Event
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Layered Stage Cutout Composition -->
+          <div class="lg:col-span-5 relative flex justify-center items-center">
+            <div class="relative w-full max-w-md">
+              <div class="absolute -inset-4 rounded-[180px_180px_36px_36px] border border-champagne/50 -rotate-3 pointer-events-none"></div>
+              <div class="relative overflow-hidden brush-card-arch shadow-2xl border-4 border-ivory/80 bg-espresso">
+                <img
+                  src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=85"
+                  alt="Elaborate Indian wedding mandap and floral stage setup"
+                  onerror="applyImageFallback(this, 'Stage Decoration')"
+                  class="w-full h-[430px] sm:h-[490px] object-cover"
+                />
+                <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-espresso/90 via-espresso/45 to-transparent">
+                  <p class="font-serif text-lg text-ivory">Royal Mandap &amp; Floral Architecture</p>
+                  <p class="text-xs text-champagne tracking-widest uppercase">Handcrafted by Senthur Events</p>
+                </div>
+              </div>
+              <!-- Overlapping foreground accent cutout -->
+              <div class="hidden sm:block absolute -bottom-6 -left-8 w-36 h-36 rounded-2xl overflow-hidden border-4 border-ivory shadow-xl bg-beige">
+                <img
+                  src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=500&q=80"
+                  alt="Warm candlelight floral centerpiece"
+                  onerror="applyImageFallback(this, 'Floral Detail')"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Welcome / About Preview (Two-Column Ivory Section) -->
+      <section class="py-20 lg:py-28 bg-ivory">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <!-- Left Brush-Framed Photography & Overlapping Layer -->
+          <div class="lg:col-span-6 relative reveal">
+            <div class="relative max-w-lg mx-auto">
+              <div class="absolute -top-5 -left-5 w-44 h-44 bg-beige rounded-full -z-0"></div>
+              <div class="relative z-10 overflow-hidden brush-mask-left shadow-xl border border-champagne/30">
+                <img
+                  src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1000&q=85"
+                  alt="Traditional wedding ceremony aisle with marigold and rose decor"
+                  onerror="applyImageFallback(this, 'Wedding Decor')"
+                  class="w-full h-[420px] sm:h-[470px] object-cover hover:scale-105 transition duration-700"
+                />
+              </div>
+              <div class="relative z-20 -mt-20 ml-auto mr-2 sm:mr-6 w-48 sm:w-56 rounded-2xl overflow-hidden border-4 border-ivory shadow-2xl bg-beige">
+                <img
+                  src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80"
+                  alt="Reception table styling with golden accents"
+                  onerror="applyImageFallback(this, 'Reception Styling')"
+                  class="w-full h-36 object-cover"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Editorial Copy -->
+          <div class="lg:col-span-6 space-y-6 reveal">
+            <p class="text-xs tracking-[0.26em] uppercase text-antique font-semibold">About the Atelier</p>
+            <h2 class="font-script text-5xl sm:text-6xl text-terracotta">Welcome to Senthur Events</h2>
+            <div class="w-20 h-[1.5px] bg-champagne"></div>
+            <p class="font-serif text-xl text-espresso/90 leading-relaxed">
+              Based in Erode, Tamil Nadu, Senthur Events brings together timeless South Indian tradition and refined editorial aesthetics to craft celebrations that feel deeply personal.
+            </p>
+            <p class="text-espresso/75 leading-relaxed">
+              From grand wedding decorations and sacred muhurtham setups to intimate engagement ceremonies, receptions, milestone birthdays, and special occasions, our team designs cohesive spatial environments from concept to execution.
+            </p>
+            <div class="pt-2">
+              <button type="button" onclick="navigateTo('about')" class="px-7 py-3.5 rounded-full bg-espresso hover:bg-terracotta text-ivory text-sm font-semibold tracking-wide transition">
+                Read More
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Our Services / Event Categories Carousel -->
+      <section class="py-20 lg:py-28 bg-textured-beige border-y border-champagne/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+            <div>
+              <p class="text-xs tracking-[0.26em] uppercase text-antique font-semibold">Curated Disciplines</p>
+              <h2 class="font-script text-5xl sm:text-6xl text-terracotta mt-1">Our Services</h2>
+              <p class="font-serif text-xl text-espresso/80 mt-2">Creating beautiful experiences for every special occasion.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" aria-label="Previous service" onclick="scrollCarousel('services-carousel', -1)" class="w-11 h-11 rounded-full border border-champagne bg-ivory hover:bg-champagne hover:text-ivory text-espresso flex items-center justify-center transition">
+                &larr;
+              </button>
+              <button type="button" aria-label="Next service" onclick="scrollCarousel('services-carousel', 1)" class="w-11 h-11 rounded-full border border-champagne bg-ivory hover:bg-champagne hover:text-ivory text-espresso flex items-center justify-center transition">
+                &rarr;
+              </button>
+            </div>
+          </div>
+
+          <div id="services-carousel" class="flex gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4">
+            <!-- Service cards injected via JS for clean reuse -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Instagram Reels Showcase ("Moments We've Created") -->
+      <section class="py-20 lg:py-28 bg-ivory">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+            <div>
+              <p class="text-xs tracking-[0.26em] uppercase text-antique font-semibold">Instagram Reels</p>
+              <h2 class="font-script text-5xl sm:text-6xl text-terracotta mt-1">Moments We&rsquo;ve Created</h2>
+              <p class="font-serif text-xl text-espresso/80 mt-2">A glimpse into our celebrations, creativity and beautiful event transformations.</p>
+            </div>
+            <a href="https://www.instagram.com/senthurevents/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-champagne text-espresso hover:bg-champagne hover:text-ivory text-xs font-semibold tracking-wider uppercase transition self-start md:self-auto">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+              </svg>
+              <span>@senthurevents</span>
+            </a>
+          </div>
+
+          <div id="reels-carousel" class="flex gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4 cursor-grab active:cursor-grabbing">
+            <!-- 9:16 Reel cards injected via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Featured Events ("Our Celebrations") -->
+      <section class="py-20 lg:py-28 bg-beige/60 border-y border-champagne/20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10">
+          <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+            <p class="text-xs tracking-[0.26em] uppercase text-antique font-semibold">Editorial Spotlight</p>
+            <h2 class="font-script text-5xl sm:text-6xl text-terracotta mt-1">Our Celebrations</h2>
+            <p class="font-serif text-xl text-espresso/80 mt-2">Architectural floral canopies, warm brass lighting, and bespoke stage compositions.</p>
+          </div>
+
+          <div class="bg-ivory rounded-3xl border border-champagne/30 shadow-xl overflow-hidden grid lg:grid-cols-12 items-center reveal">
+            <div class="lg:col-span-7 relative h-[340px] sm:h-[460px] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=85"
+                alt="Grand wedding stage with warm floral garlands and lighting"
+                onerror="applyImageFallback(this, 'Featured Celebration')"
+                class="w-full h-full object-cover hover:scale-105 transition duration-700"
+              />
+            </div>
+            <div class="lg:col-span-5 p-8 sm:p-12 space-y-5">
+              <div class="flex items-center gap-3 text-xs tracking-[0.22em] uppercase text-antique font-semibold">
+                <span>Featured Event</span>
+                <span class="flex-1 h-[1px] bg-champagne/40"></span>
+              </div>
+              <h3 class="font-serif text-3xl sm:text-4xl text-espresso leading-snug">
+                Heritage Brass &amp; Jasmine Muhurtham Stage
+              </h3>
+              <p class="text-espresso/75 leading-relaxed text-sm sm:text-base">
+                Designed around warm terracotta drapes, hand-strung jasmine cascades, and tiered brass urulis, creating an inviting sanctuary for families and guests in Erode.
+              </p>
+              <dl class="grid grid-cols-2 gap-4 pt-2 border-t border-champagne/25 text-sm">
+                <div>
+                  <dt class="text-xs uppercase tracking-wider text-antique">Setting</dt>
+                  <dd class="font-serif text-lg font-semibold text-espresso">Mandap &amp; Reception</dd>
+                </div>
+                <div>
+                  <dt class="text-xs uppercase tracking-wider text-antique">Palette</dt>
+                  <dd class="font-serif text-lg font-semibold text-espresso">Ivory, Gold &amp; Rust</dd>
+                </div>
+              </dl>
+              <div class="pt-3">
+                <button type="button" onclick="navigateTo('gallery')" class="px-7 py-3 rounded-full bg-terracotta hover:bg-burnt text-ivory text-sm font-semibold tracking-wide transition">
+                  Explore More
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Why Choose Senthur Events -->
+      <section class="py-20 lg:py-28 bg-ivory">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+          <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+            <p class="text-xs tracking-[0.26em] uppercase text-antique font-semibold">The Senthur Standard</p>
+            <h2 class="font-serif text-3xl sm:text-5xl text-espresso mt-2">Why Choose Senthur Events</h2>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="p-7 rounded-2xl bg-beige/60 border border-champagne/25 hover:border-champagne transition reveal">
+              <div class="w-12 h-12 rounded-full bg-ivory border border-champagne/40 flex items-center justify-center text-terracotta mb-5">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5L12 3z"/></svg>
+              </div>
+              <h3 class="font-serif text-2xl text-espresso mb-2">Creative Event Designs</h3>
+              <p class="text-sm text-espresso/75 leading-relaxed">Bespoke concepts tailored to your venue architecture, cultural traditions, and color story.</p>
+            </div>
+            <div class="p-7 rounded-2xl bg-beige/60 border border-champagne/25 hover:border-champagne transition reveal">
+              <div class="w-12 h-12 rounded-full bg-ivory border border-champagne/40 flex items-center justify-center text-terracotta mb-5">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              </div>
+              <h3 class="font-serif text-2xl text-espresso mb-2">Attention to Every Detail</h3>
+              <p class="text-sm text-espresso/75 leading-relaxed">From floral freshness and lighting balance to entry pathways and seating harmony.</p>
+            </div>
+            <div class="p-7 rounded-2xl bg-beige/60 border border-champagne/25 hover:border-champagne transition reveal">
+              <div class="w-12 h-12 rounded-full bg-ivory border border-champagne/40 flex items-center justify-center text-terracotta mb-5">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </div>
+              <h3 class="font-serif text-2xl text-espresso mb-2">Memorable Celebrations</h3>
+              <p class="text-sm text-espresso/75 leading-relaxed">Atmospheres crafted to photograph effortlessly and linger in your family&rsquo;s memories.</p>
+            </div>
+            <div class="p-7 rounded-2xl bg-beige/60 border border-champagne/25 hover:border-champagne transition reveal">
+              <div class="w-12 h-12 rounded-full bg-ivory border border-champagne/40 flex items-center justify-center text-terracotta mb-5">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <h3 class="font-serif text-2xl text-espresso mb-2">Dedicated Event Support</h3>
+              <p class="text-sm text-espresso/75 leading-relaxed">Responsive planning guidance, punctual setup timelines, and calm on-site coordination.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Call To Action Banner -->
+      <section class="relative py-24 overflow-hidden text-ivory">
+        <img
+          src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1800&q=80"
+          alt="Evening wedding celebration lights"
+          onerror="applyImageFallback(this, 'Celebration Banner')"
+          class="absolute inset-0 w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-espresso/75 backdrop-blur-[1px]"></div>
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6 reveal">
+          <p class="text-xs tracking-[0.28em] uppercase text-champagne font-semibold">Begin Planning</p>
+          <h2 class="font-script text-5xl sm:text-7xl text-ivory">Let&rsquo;s Make Your Special Day Unforgettable</h2>
+          <p class="font-serif text-xl sm:text-2xl text-beige/90">Your dream celebration begins with a conversation.</p>
+          <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+            <a id="cta-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-full bg-champagne hover:bg-antique text-ivory text-sm font-semibold tracking-wide transition">
+              WhatsApp Us
+            </a>
+            <button type="button" onclick="navigateTo('contact')" class="px-7 py-3.5 rounded-full border border-ivory hover:bg-ivory hover:text-espresso text-ivory text-sm font-semibold tracking-wide transition">
+              Contact Our Team
+            </button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== PAGE 2: OUR GALLERY ==================== -->
+    <section id="page-gallery" class="page-view hidden">
+      <div class="pt-32 pb-16 bg-gradient-to-b from-beige to-ivory border-b border-champagne/25 text-center px-4">
+        <p class="text-xs tracking-[0.28em] uppercase text-antique font-semibold">Portfolio</p>
+        <h1 class="font-script text-6xl sm:text-7xl text-terracotta mt-2">Our Gallery</h1>
+        <p class="font-serif text-xl sm:text-2xl text-espresso/80 mt-2 max-w-2xl mx-auto">Every celebration tells a beautiful story.</p>
+
+        <!-- Category Filters -->
+        <div id="gallery-filters" class="mt-10 flex flex-wrap items-center justify-center gap-2.5 max-w-5xl mx-auto">
+          <!-- Buttons rendered by JS -->
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14">
+        <div id="gallery-masonry" class="masonry-grid">
+          <!-- Masonry items rendered by JS -->
+        </div>
+
+        <!-- Instagram Reels Strip inside Gallery -->
+        <div class="mt-20 pt-14 border-t border-champagne/30">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <p class="text-xs tracking-[0.26em] uppercase text-antique font-semibold">Short-Form Highlights</p>
+              <h2 class="font-serif text-3xl sm:text-4xl text-espresso mt-1">Instagram Reels &amp; Highlights</h2>
+            </div>
+            <a href="https://www.instagram.com/senthurevents/" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-terracotta hover:underline">
+              Visit Senthur Events on Instagram &rarr;
+            </a>
+          </div>
+          <div id="gallery-reels-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Populated from REELS_DATA -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: ABOUT US ==================== -->
+    <section id="page-about" class="page-view hidden">
+      <div class="pt-32 pb-16 bg-gradient-to-br from-[#5A1E11] via-terracotta to-burnt text-ivory text-center px-4">
+        <p class="text-xs tracking-[0.28em] uppercase text-champagne font-semibold">Our Identity</p>
+        <h1 class="font-script text-6xl sm:text-7xl mt-2">About Senthur Events</h1>
+        <p class="font-serif text-xl sm:text-2xl text-beige/90 mt-2 max-w-2xl mx-auto">Editorial craftsmanship rooted in Erode&rsquo;s celebration heritage.</p>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 space-y-20">
+        <!-- Story & Layered Showcase -->
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <h2 class="font-serif text-3xl sm:text-4xl text-espresso">Our Story</h2>
+            <p class="text-espresso/80 leading-relaxed">
+              Founded in Vairapalayam, Erode, Senthur Events began with a clear conviction: decorations should do more than fill a hall—they should honor sacred rituals, welcome extended families, and frame every photograph with warmth.
+            </p>
+            <p class="text-espresso/80 leading-relaxed">
+              We partner closely with couples and families across weddings, engagements, receptions, traditional ceremonies, and milestone birthdays to deliver cohesive, well-paced event experiences.
+            </p>
+          </div>
+          <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Wedding stage floral design" onerror="applyImageFallback(this, 'Our Story')" class="rounded-2xl h-64 w-full object-cover shadow-md" />
+            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" alt="Ceremony decor details" onerror="applyImageFallback(this, 'Ceremony Decor')" class="rounded-2xl h-64 w-full object-cover shadow-md mt-8" />
+          </div>
+        </div>
+
+        <!-- Vision, Mission, Approach -->
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="p-8 rounded-2xl bg-beige border border-champagne/30 space-y-3">
+            <span class="text-xs tracking-[0.22em] uppercase text-antique font-semibold">01 &bull; Vision</span>
+            <h3 class="font-serif text-2xl text-espresso">Our Vision</h3>
+            <p class="text-sm text-espresso/80 leading-relaxed">To be Tamil Nadu&rsquo;s most trusted editorial event design house, celebrated for artistic restraint, cultural authenticity, and seamless execution.</p>
+          </div>
+          <div class="p-8 rounded-2xl bg-beige border border-champagne/30 space-y-3">
+            <span class="text-xs tracking-[0.22em] uppercase text-antique font-semibold">02 &bull; Mission</span>
+            <h3 class="font-serif text-2xl text-espresso">Our Mission</h3>
+            <p class="text-sm text-espresso/80 leading-relaxed">To translate each client&rsquo;s milestones into thoughtfully composed stages, florals, and lighting with transparent planning and dependable service.</p>
+          </div>
+          <div class="p-8 rounded-2xl bg-beige border border-champagne/30 space-y-3">
+            <span class="text-xs tracking-[0.22em] uppercase text-antique font-semibold">03 &bull; Approach</span>
+            <h3 class="font-serif text-2xl text-espresso">Our Approach to Event Design</h3>
+            <p class="text-sm text-espresso/80 leading-relaxed">We balance palette, proportion, texture, and guest flow—ensuring mandaps, backdrops, and pathways read harmoniously both in person and on camera.</p>
+          </div>
+        </div>
+
+        <!-- Why Choose Us + CTA -->
+        <div class="rounded-3xl bg-espresso text-ivory p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-8">
+          <div class="space-y-2 max-w-2xl">
+            <p class="text-xs tracking-[0.24em] uppercase text-champagne font-semibold">Ready When You Are</p>
+            <h2 class="font-script text-4xl sm:text-5xl">Plan Your Celebration with Senthur Events</h2>
+            <p class="text-beige/85 text-sm sm:text-base">Check provisional date availability or speak directly with our Erode team.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" onclick="navigateTo('availability')" class="px-6 py-3 rounded-full bg-champagne hover:bg-antique text-ivory text-sm font-semibold transition">Check Availability</button>
+            <button type="button" onclick="navigateTo('contact')" class="px-6 py-3 rounded-full border border-ivory/70 hover:bg-ivory hover:text-espresso text-ivory text-sm font-semibold transition">Contact Us</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: CONTACT US ==================== -->
+    <section id="page-contact" class="page-view hidden">
+      <div class="pt-32 pb-14 bg-gradient-to-b from-beige to-ivory border-b border-champagne/25 text-center px-4">
+        <p class="text-xs tracking-[0.28em] uppercase text-antique font-semibold">Get In Touch</p>
+        <h1 class="font-script text-6xl sm:text-7xl text-terracotta mt-2">Contact Us</h1>
+        <p class="font-serif text-xl text-espresso/80 mt-2">Visit our Erode studio or send your celebration brief.</p>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 space-y-14">
+        <div class="grid lg:grid-cols-12 gap-10">
+          <!-- Left Column: Direct Details -->
+          <div class="lg:col-span-5 space-y-6">
+            <h2 class="font-script text-5xl text-terracotta">Let&rsquo;s Plan Something Beautiful</h2>
+            <p class="text-espresso/75 leading-relaxed">
+              Reach out for wedding decoration consultations, venue walkthroughs, and customized event packages.
+            </p>
+            <div class="space-y-4 rounded-2xl bg-beige/80 border border-champagne/30 p-6 text-sm">
+              <div>
+                <p class="text-xs uppercase tracking-widest text-antique font-semibold">Phone</p>
+                <a href="tel:+919578547696" class="text-base font-semibold text-espresso hover:text-terracotta">+91 95785 47696</a>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-widest text-antique font-semibold">WhatsApp</p>
+                <a id="contact-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="text-base font-semibold text-terracotta hover:underline">Chat on WhatsApp</a>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-widest text-antique font-semibold">Email</p>
+                <a href="mailto:senthureventofficial@gamil.com" class="text-base font-semibold text-espresso hover:text-terracotta break-all">senthureventofficial@gamil.com</a>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-widest text-antique font-semibold">Address</p>
+                <p class="text-espresso/85 leading-relaxed">14, Kalyanasuntharam Nagar, Water Office Road, Vairapalayam, Erode &ndash; 638003, Tamil Nadu, India</p>
+              </div>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <a href="https://www.instagram.com/senthurevents/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-ivory border border-champagne/50 text-xs font-semibold hover:bg-champagne hover:text-ivory transition">Instagram</a>
+                <a id="contact-facebook-link" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-ivory border border-champagne/50 text-xs font-semibold hover:bg-champagne hover:text-ivory transition">Facebook</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Validated Inquiry Form -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" novalidate class="rounded-3xl bg-ivory border border-champagne/35 shadow-lg p-7 sm:p-10 space-y-5">
+              <h3 class="font-serif text-3xl text-espresso">Send an Inquiry</h3>
+              <div id="contact-feedback" class="hidden rounded-xl px-4 py-3 text-sm font-medium"></div>
+
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="c-name" class="block text-xs uppercase tracking-wider text-antique font-semibold mb-1.5">Full Name *</label>
+                  <input id="c-name" name="name" type="text" required placeholder="Your full name" class="w-full px-4 py-3 rounded-xl bg-beige/50 border border-champagne/35 focus:outline-none focus:border-terracotta" />
+                </div>
+                <div>
+                  <label for="c-phone" class="block text-xs uppercase tracking-wider text-antique font-semibold mb-1.5">Phone Number *</label>
+                  <input id="c-phone" name="phone" type="tel" required placeholder="+91 95785 47696" class="w-full px-4 py-3 rounded-xl bg-beige/50 border border-champagne/35 focus:outline-none focus:border-terracotta" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="c-email" class="block text-xs uppercase tracking-wider text-antique font-semibold mb-1.5">Email Address *</label>
+                  <input id="c-email" name="email" type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-beige/50 border border-champagne/35 focus:outline-none focus:border-terracotta" />
+                </div>
+                <div>
+                  <label for="c-type" class="block text-xs uppercase tracking-wider text-antique font-semibold mb-1.5">Event Type *</label>
+                  <select id="c-type" name="eventType" class="w-full px-4 py-3 rounded-xl bg-beige/50 border border-champagne/35 focus:outline-none focus:border-terracotta">
+                    <option value="">Select event type</option>
+                    <option>Wedding Decorations</option>
+                    <option>Engagement Decorations</option>
+                    <option>Reception Decorations</option>
+                    <option>Traditional / Muhurtham</option>
+                    <option>Birthday &amp; Special Events</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="c-date" class="block text-xs uppercase tracking-wider text-antique font-semibold mb-1.5">Preferred Event Date</label>
+                  <input id="c-date" name="date" type="date" class="w-full px-4 py-3 rounded-xl bg-beige/50 border border-champagne/35 focus:outline-none focus:border-terracotta" />
+                </div>
+                <div>
+                  <label for="c-location" class="block text-xs uppercase tracking-wider text-antique font-semibold mb-1.5">Event Location</label>
+                  <input id="c-location" name="location" type="text" placeholder="Mandapam / Hall / Erode" class="w-full px-4 py-3 rounded-xl bg-beige/50 border border-champagne/35 focus:outline-none focus:border-terracotta" />
+                </div>
+              </div>
+
+              <div>
+                <label for="c-message" class="block text-xs uppercase tracking-wider text-antique font-semibold mb-1.5">Message *</label>
+                <textarea id="c-message" name="message" rows="4" required placeholder="Share your decoration preferences, guest count, or ceremony timings..." class="w-full px-4 py-3 rounded-xl bg-beige/50 border border-champagne/35 focus:outline-none focus:border-terracotta"></textarea>
+              </div>
+
+              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-terracotta hover:bg-burnt text-ivory text-sm font-semibold tracking-wide transition">
+                Submit Inquiry
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Google Maps Embed -->
+        <div class="rounded-3xl overflow-hidden border border-champagne/35 shadow-lg bg-beige">
+          <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-ivory border-b border-champagne/25">
+            <div>
+              <h3 class="font-serif text-2xl text-espresso">Senthur Events Location</h3>
+              <p class="text-sm text-espresso/75">14, Kalyanasuntharam Nagar, Water Office Road, Vairapalayam, Erode &ndash; 638003</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <a href="https://www.google.com/maps/dir/?api=1&destination=11.3603137,77.7238239" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-champagne hover:bg-antique text-ivory text-xs font-semibold uppercase tracking-wider transition">
+                Get Directions
+              </a>
+              <a href="https://www.google.com/maps/place/Senthur+Events/@11.3603137,77.721249,1027m/data=!3m1!1e3!4m6!3m5!1s0x3a52e7bb1baceed7:0x10909858be45c220!8m2!3d11.3603137!4d77.7238239" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full border border-champagne text-espresso hover:bg-beige text-xs font-semibold uppercase tracking-wider transition">
+                Open in Google Maps
+              </a>
+            </div>
+          </div>
+          <div class="w-full h-[380px] sm:h-[440px]">
+            <iframe
+              title="Senthur Events Erode Google Map"
+              src="https://www.google.com/maps?q=11.3603137,77.7238239&z=16&output=embed"
+              class="w-full h-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: AVAILABILITY ==================== -->
+    <section id="page-availability" class="page-view hidden">
+      <div class="pt-32 pb-14 bg-gradient-to-b from-beige to-ivory border-b border-champagne/25 text-center px-4">
+        <p class="text-xs tracking-[0.28em] uppercase text-antique font-semibold">Date Inquiries</p>
+        <h1 class="font-script text-6xl sm:text-7xl text-terracotta mt-2">Check Your Event Availability</h1>
+        <p class="font-serif text-xl text-espresso/80 mt-2 max-w-2xl mx-auto">Let&rsquo;s reserve the perfect date for your celebration.</p>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 space-y-8">
+        <!-- Explicit Non-Live Booking Notice -->
+        <div class="rounded-2xl bg-beige border border-champagne/40 p-4 sm:p-5 text-sm text-espresso/85 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p>
+            <strong class="text-terracotta">Inquiry-Based Calendar:</strong> Dates shown below are illustrative demo states, not live confirmed bookings. Submitting reserves a consultation request for our Erode team to review and confirm.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 text-xs font-medium shrink-0">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-600/80"></span>Available</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-champagne"></span>Inquiry Required</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-espresso/40"></span>Reserved (Demo)</span>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Interactive Calendar -->
+          <div class="lg:col-span-6 rounded-3xl bg-ivory border border-champagne/35 shadow-md p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-6">
+              <button type="button" onclick="changeMonth(-1)" class="w-10 h-10 rounded-full border border-champagne/50 hover:bg-beige flex items-center justify-center">&larr;</button>
+              <h2 id="calendar-month-label" class="font-serif text-2xl sm:text-3xl text-espresso font-semibold"></h2>
+              <button type="button" onclick="changeMonth(1)" class="w-10 h-10 rounded-full border border-champagne/50 hover:bg-beige flex items-center justify-center">&rarr;</button>
+            </div>
+            <div class="grid grid-cols-7 gap-1.5 text-center text-xs uppercase tracking-wider text-antique font-semibold mb-2">
+              <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+            <div id="calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
+          </div>
+
+          <!-- Availability Inquiry Form -->
+          <div class="lg:col-span-6 rounded-3xl bg-ivory border border-champagne/35 shadow-md p-6 sm:p-8">
+            <h2 class="font-serif text-3xl text-espresso mb-2">Request Date Hold</h2>
+            <p class="text-sm text-espresso/75 mb-5">Selected Date: <strong id="selected-date-display" class="text-terracotta">None selected yet</strong></p>
+
+            <div id="availability-feedback" class="hidden rounded-xl p-4 mb-5 text-sm"></div>
+
+            <form id="availability-form" novalidate class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="a-name" class="block text-xs uppercase tracking-wider text-antique font-semibold mb-1">Customer Name *</label>
+                  <input id="a-name" type="text" required placeholder="Your name" class="w-full px-4 py-2.5 rounded-xl bg-beige/50 border border-champagne/35 focus:outline-none focus:border-terracotta" />
+                </div>
+                <div>
+                  <label for="a-phone" class="block text-xs uppercase tracking-wider text-antique font-semibold mb-1">Phone Number *</label>
+                  <input id="a-phone" type="tel" required placeholder="+91 95785 47696" class="w-full px-4 py-2.5 rounded-xl bg-beige/50 border border-champagne/35 focus:outline-none focus:border-terracotta" />
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="a-type" class="block text-xs uppercase tracking-wider text-antique font-semibold mb-1">Event Type *</label>
+                  <select id="a-type" class="w-full px-4 py-2.5 rounded-xl bg-beige/50 border border-champagne/35 focus:outline-none focus:border-terracotta">
+                    <option>Wedding Decorations</option>
+                    <option>Engagement Decorations</option>
+                    <option>Reception Decorations</option>
+                    <option>Traditional / Muhurtham</option>
+                    <option>Birthday &amp; Special Events</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="a-location" class="block text-xs uppercase tracking-wider text-antique font-semibold mb-1">Event Location *</label>
+                  <input id="a-location" type="text" required placeholder="Venue / City" class="w-full px-4 py-2.5 rounded-xl bg-beige/50 border border-champagne/35 focus:outline-none focus:border-terracotta" />
+                </div>
+              </div>
+              <div>
+                <label for="a-notes" class="block text-xs uppercase tracking-wider text-antique font-semibold mb-1">Additional Requirements</label>
+                <textarea id="a-notes" rows="3" placeholder="Stage size, floral palette, muhurtham time..." class="w-full px-4 py-2.5 rounded-xl bg-beige/50 border border-champagne/35 focus:outline-none focus:border-terracotta"></textarea>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button type="submit" class="px-7 py-3 rounded-full bg-terracotta hover:bg-burnt text-ivory text-sm font-semibold transition">
+                  Check Availability
+                </button>
+                <a id="availability-whatsapp-followup" href="#" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full border border-champagne text-espresso hover:bg-beige text-sm font-semibold transition">
+                  WhatsApp Follow-up
+                </a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       SECTION 9: SLIM CHAMPAGNE-GOLD FOOTER
+       ===================================================================== -->
+  <footer class="bg-champagne text-ivory border-t border-antique/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-12 grid md:grid-cols-12 gap-8 items-start">
+      <div class="md:col-span-5 space-y-3">
+        <p class="font-serif text-2xl tracking-[0.14em] uppercase font-semibold">Senthur Events</p>
+        <p class="text-sm text-ivory/90 leading-relaxed max-w-md">
+          Editorial wedding decorations, stage styling, and event management in Erode, Tamil Nadu.
+        </p>
+        <div class="flex items-center gap-3 pt-1">
+          <a href="https://www.instagram.com/senthurevents/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 rounded-full bg-ivory/15 hover:bg-ivory hover:text-espresso flex items-center justify-center transition">IG</a>
+          <a id="footer-facebook-link" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-9 h-9 rounded-full bg-ivory/15 hover:bg-ivory hover:text-espresso flex items-center justify-center transition">FB</a>
+          <a id="footer-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-ivory/15 hover:bg-ivory hover:text-espresso flex items-center justify-center transition">WA</a>
+        </div>
+      </div>
+
+      <div class="md:col-span-3 space-y-2 text-sm">
+        <p class="text-xs uppercase tracking-[0.2em] font-semibold text-espresso/80 mb-2">Quick Links</p>
+        <ul class="space-y-1.5">
+          <li><button type="button" onclick="navigateTo('home')" class="hover:underline">Home</button></li>
+          <li><button type="button" onclick="navigateTo('about')" class="hover:underline">About Us</button></li>
+          <li><button type="button" onclick="navigateTo('gallery')" class="hover:underline">Our Gallery</button></li>
+          <li><button type="button" onclick="navigateTo('availability')" class="hover:underline">Availability</button></li>
+          <li><button type="button" onclick="navigateTo('contact')" class="hover:underline">Contact Us</button></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-4 space-y-2 text-sm text-ivory/95">
+        <p class="text-xs uppercase tracking-[0.2em] font-semibold text-espresso/80 mb-2">Contact</p>
+        <p>14, Kalyanasuntharam Nagar, Water Office Road, Vairapalayam, Erode &ndash; 638003, Tamil Nadu, India</p>
+        <p><a href="tel:+919578547696" class="hover:underline">+91 95785 47696</a></p>
+        <p><a href="mailto:senthureventofficial@gamil.com" class="hover:underline break-all">senthureventofficial@gamil.com</a></p>
+      </div>
+    </div>
+    <div class="border-t border-ivory/25 py-4 px-4 text-center text-xs text-ivory/85">
+      &copy; <span id="copyright-year"></span> Senthur Events. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       PERSISTENT FLOATING CONTACT HANDLERS (Non-intrusive on mobile)
+       ===================================================================== -->
+  <div aria-label="Quick Contact Actions" class="fixed bottom-4 right-4 z-40 flex flex-col gap-2.5">
+    <a id="floating-whatsapp" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Senthur Events" class="w-12 h-12 rounded-full bg-[#25D366] text-white shadow-xl flex items-center justify-center hover:scale-105 transition">
+      <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.75 14.07c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.83-4.2-4.98-4.4-.15-.2-1.19-1.58-1.19-3.01s.75-2.13 1.01-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.57.82 2 .89 2.14.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+    </a>
+    <a href="tel:+919578547696" aria-label="Call Senthur Events" class="w-11 h-11 rounded-full bg-terracotta text-ivory shadow-lg flex items-center justify-center hover:scale-105 transition">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/senthurevents/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="hidden sm:flex w-10 h-10 rounded-full bg-ivory text-espresso border border-champagne/60 shadow-md items-center justify-center hover:scale-105 transition text-xs font-bold">
+      IG
+    </a>
+    <a id="floating-facebook" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="hidden sm:flex w-10 h-10 rounded-full bg-ivory text-espresso border border-champagne/60 shadow-md items-center justify-center hover:scale-105 transition text-xs font-bold">
+      FB
+    </a>
+  </div>
+
+  <!-- =====================================================================
+       GALLERY LIGHTBOX MODAL
+       ===================================================================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[70] hidden bg-espresso/90 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Gallery Lightbox">
+    <button type="button" onclick="closeLightbox()" aria-label="Close lightbox" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-ivory/15 hover:bg-ivory/30 text-ivory text-xl flex items-center justify-center">&times;</button>
+    <button type="button" onclick="stepLightbox(-1)" aria-label="Previous image" class="absolute left-3 sm:left-6 w-11 h-11 rounded-full bg-ivory/15 hover:bg-ivory/30 text-ivory text-xl flex items-center justify-center">&lsaquo;</button>
+    <div class="max-w-4xl w-full bg-ivory rounded-2xl overflow-hidden shadow-2xl">
+      <img id="lightbox-img" src="" alt="" class="w-full max-h-[72vh] object-cover bg-espresso" />
+      <div class="p-5 flex items-center justify-between gap-4">
+        <div>
+          <p id="lightbox-category" class="text-xs uppercase tracking-widest text-antique font-semibold"></p>
+          <h3 id="lightbox-title" class="font-serif text-2xl text-espresso"></h3>
+        </div>
+        <span id="lightbox-counter" class="text-xs text-espresso/60 font-medium"></span>
+      </div>
+    </div>
+    <button type="button" onclick="stepLightbox(1)" aria-label="Next image" class="absolute right-3 sm:right-6 w-11 h-11 rounded-full bg-ivory/15 hover:bg-ivory/30 text-ivory text-xl flex items-center justify-center">&rsaquo;</button>
+  </div>
+
+  <script>
+    // =====================================================================
+    // CONFIGURATION & DATA
+    // =====================================================================
+    const CONFIG = {
+      phoneE164: '919578547696',
+      whatsappDefaultText: 'Hello Senthur Events, I would like to inquire about event decoration and availability in Erode.',
+      facebookUrl: 'https://www.facebook.com/',
+      instagramUrl: 'https://www.instagram.com/senthurevents/',
+      featuredReelUrl: 'https://www.instagram.com/p/DgVHs2OE_cG/',
+    };
+
+    const SERVICES_DATA = [
+      {
+        title: 'Wedding Decorations',
+        subtitle: 'Muhurtham mandaps, floral arches & brass urulis',
+        image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        title: 'Engagement Decorations',
+        subtitle: 'Editorial backdrops, warm spotlights & aisle styling',
+        image: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        title: 'Reception Decorations',
+        subtitle: 'Grand stage compositions & bespoke photo lounges',
+        image: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        title: 'Birthday & Special Events',
+        subtitle: 'Milestone arches, themed palettes & tablescapes',
+        image: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=80',
+      },
+    ];
+
+    const REELS_DATA = [
+      {
+        id: 'reel-1',
+        title: 'Featured Celebration Highlight',
+        caption: 'Terracotta & gold stage transformation from Senthur Events.',
+        poster: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80',
+        url: 'https://www.instagram.com/p/DgVHs2OE_cG/',
+      },
+      {
+        id: 'reel-2',
+        title: 'Morning Mandap Walkthrough',
+        caption: 'Fresh jasmine garlands and warm brass accents.',
+        poster: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=700&q=80',
+        url: 'https://www.instagram.com/senthurevents/',
+      },
+      {
+        id: 'reel-3',
+        title: 'Reception Lighting Reveal',
+        caption: 'Evening glow and layered floral framing.',
+        poster: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=700&q=80',
+        url: 'https://www.instagram.com/senthurevents/',
+      },
+      {
+        id: 'reel-4',
+        title: 'Aisle & Entrance Styling',
+        caption: 'Welcoming guests with editorial warmth.',
+        poster: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=700&q=80',
+        url: 'https://www.instagram.com/senthurevents/',
+      },
+    ];
+
+    const GALLERY_CATEGORIES = [
+      'All',
+      'Wedding Decorations',
+      'Engagement Decorations',
+      'Reception Decorations',
+      'Traditional Events',
+      'Birthday Decorations',
+      'Stage Decorations',
+      'Floral Decorations',
+      'Special Occasions',
+    ];
+
+    const GALLERY_ITEMS = [
+      { title: 'Royal Jasmine Mandap', category: 'Wedding Decorations', heightClass: 'h-80', image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80' },
+      { title: 'Golden Arch Engagement', category: 'Engagement Decorations', heightClass: 'h-64', image: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80' },
+      { title: 'Evening Reception Stage', category: 'Reception Decorations', heightClass: 'h-96', image: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=80' },
+      { title: 'Sacred Muhurtham Aisle', category: 'Traditional Events', heightClass: 'h-72', image: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80' },
+      { title: 'Pastel Milestone Backdrop', category: 'Birthday Decorations', heightClass: 'h-64', image: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=80' },
+      { title: 'Terracotta Drape Pavilion', category: 'Stage Decorations', heightClass: 'h-80', image: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=900&q=80' },
+      { title: 'Candlelit Rose Centerpiece', category: 'Floral Decorations', heightClass: 'h-72', image: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=900&q=80' },
+      { title: 'Champagne Banquet Styling', category: 'Special Occasions', heightClass: 'h-80', image: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80' },
+    ];
+
+    // =====================================================================
+    // HELPERS & INITIALIZATION
+    // =====================================================================
+    function buildWhatsAppUrl(text) {
+      return `https://wa.me/${CONFIG.phoneE164}?text=${encodeURIComponent(text || CONFIG.whatsappDefaultText)}`;
+    }
+
+    function applyImageFallback(img, label) {
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = '1';
+      const svg = encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#F3EDE3"/><rect x="28" y="28" width="744" height="544" rx="24" fill="none" stroke="#C49A5A" stroke-width="3"/><text x="400" y="290" text-anchor="middle" font-family="Georgia, serif" font-size="36" fill="#49352B">Senthur Events</text><text x="400" y="340" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#A77B45">${label || 'Event Decoration'}</text></svg>`
+      );
+      img.src = `data:image/svg+xml,${svg}`;
+    }
+
+    // =====================================================================
+    // CLIENT-SIDE ROUTING & HEADER SCROLL STATE
+    // =====================================================================
+    let currentPage = 'home';
+
+    function navigateTo(pageId) {
+      currentPage = pageId;
+      document.querySelectorAll('.page-view').forEach((sec) => sec.classList.add('hidden'));
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.nav === pageId);
+      });
+
+      const titles = {
+        home: 'Senthur Events | Luxury Wedding & Event Decorations in Erode',
+        gallery: 'Our Gallery | Senthur Events Erode',
+        about: 'About Us | Senthur Events Erode',
+        contact: 'Contact Us | Senthur Events Erode',
+        availability: 'Check Availability | Senthur Events Erode',
+      };
+      document.title = titles[pageId] || titles.home;
+
+      updateHeaderStyle();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      triggerReveals();
+    }
+
+    function updateHeaderStyle() {
+      const header = document.getElementById('site-header');
+      const isOverHero = (currentPage === 'home' || currentPage === 'about') && window.scrollY < 70;
+      if (isOverHero) {
+        header.className = 'fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-transparent text-ivory';
+      } else {
+        header.className = 'fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-ivory/95 backdrop-blur-md text-espresso shadow-sm border-b border-champagne/25';
+      }
+    }
+
+    function toggleMobileDrawer(open) {
+      const drawer = document.getElementById('mobile-drawer');
+      const btn = document.getElementById('mobile-menu-btn');
+      drawer.classList.toggle('hidden', !open);
+      btn.setAttribute('aria-expanded', String(open));
+    }
+
+    // =====================================================================
+    // SERVICES & REELS RENDERING
+    // =====================================================================
+    function renderServices() {
+      const container = document.getElementById('services-carousel');
+      container.innerHTML = SERVICES_DATA.map((item) => `
+        <article class="snap-start shrink-0 w-[290px] sm:w-[320px] group">
+          <div class="relative overflow-hidden brush-card-arch bg-ivory border border-champagne/30 shadow-md">
+            <img
+              src="${item.image}"
+              alt="${item.title}"
+              onerror="applyImageFallback(this, '${item.title}')"
+              class="w-full h-[360px] object-cover group-hover:scale-105 transition duration-700"
+            />
+          </div>
+          <div class="pt-4 px-1 text-center">
+            <h3 class="font-serif text-2xl text-espresso">${item.title}</h3>
+            <p class="text-xs text-espresso/70 mt-1">${item.subtitle}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function createReelCardMarkup(reel, idx) {
+      return `
+        <article class="snap-start shrink-0 w-[250px] sm:w-[270px] rounded-2xl overflow-hidden bg-espresso text-ivory shadow-lg border border-champagne/30 relative group">
+          <div class="relative aspect-[9/16] bg-espresso overflow-hidden">
+            <img
+              id="reel-poster-${idx}"
+              src="${reel.poster}"
+              alt="${reel.title}"
+              onerror="applyImageFallback(this, 'Reel Preview')"
+              class="w-full h-full object-cover transition duration-700 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/90 via-transparent to-espresso/40"></div>
+
+            <!-- Top badge -->
+            <div class="absolute top-3 inset-x-3 flex items-center justify-between text-[11px]">
+              <span class="px-2.5 py-1 rounded-full bg-espresso/65 backdrop-blur-sm border border-champagne/40 text-champagne font-medium">Reel Preview</span>
+              <a href="${reel.url}" target="_blank" rel="noopener noreferrer" aria-label="View on Instagram" class="w-8 h-8 rounded-full bg-ivory/90 text-espresso flex items-center justify-center hover:bg-champagne hover:text-ivory transition">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+              </a>
+            </div>
+
+            <!-- Play/Pause & Mute interactive state -->
+            <div class="absolute inset-0 flex items-center justify-center">
+              <button type="button" data-playing="false" onclick="toggleReelPlay(this, '${reel.id}')" class="w-14 h-14 rounded-full bg-ivory/20 hover:bg-champagne backdrop-blur-sm border border-ivory/60 flex items-center justify-center transition">
+                <span class="reel-play-icon text-ivory text-lg ml-0.5">&#9654;</span>
+              </button>
+            </div>
+
+            <!-- Bottom controls & caption -->
+            <div class="absolute bottom-3 inset-x-3 space-y-2">
+              <p class="font-serif text-lg leading-tight">${reel.title}</p>
+              <p class="text-[11px] text-beige/85 line-clamp-2">${reel.caption}</p>
+              <div class="flex items-center justify-between pt-1">
+                <button type="button" data-muted="true" onclick="toggleReelMute(this)" class="px-2.5 py-1 rounded-full bg-espresso/75 border border-champagne/30 text-[11px] text-beige hover:border-champagne">
+                  Muted
+                </button>
+                <a href="${reel.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-champagne font-semibold hover:underline">
+                  View on Instagram &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderReels() {
+      const homeCarousel = document.getElementById('reels-carousel');
+      homeCarousel.innerHTML = REELS_DATA.map((r, i) => createReelCardMarkup(r, i)).join('');
+
+      // Drag-to-scroll on desktop
+      let isDown = false, startX = 0, scrollLeft = 0;
+      homeCarousel.addEventListener('mousedown', (e) => {
+        isDown = true;
+        startX = e.pageX - homeCarousel.offsetLeft;
+        scrollLeft = homeCarousel.scrollLeft;
+      });
+      ['mouseleave', 'mouseup'].forEach((ev) => homeCarousel.addEventListener(ev, () => { isDown = false; }));
+      homeCarousel.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - homeCarousel.offsetLeft;
+        homeCarousel.scrollLeft = scrollLeft - (x - startX) * 1.4;
+      });
+
+      const galleryStrip = document.getElementById('gallery-reels-strip');
+      galleryStrip.innerHTML = REELS_DATA.map((r) => `
+        <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="group rounded-2xl overflow-hidden bg-espresso text-ivory border border-champagne/30 shadow-md block">
+          <div class="aspect-[9/14] overflow-hidden relative">
+            <img src="${r.poster}" alt="${r.title}" onerror="applyImageFallback(this, 'Reel')" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-transparent to-transparent"></div>
+            <div class="absolute bottom-3 inset-x-3">
+              <p class="font-serif text-lg">${r.title}</p>
+              <span class="text-xs text-champagne">Open Reel &rarr;</span>
+            </div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    function toggleReelPlay(btn) {
+      const playing = btn.dataset.playing === 'true';
+      btn.dataset.playing = String(!playing);
+      const icon = btn.querySelector('.reel-play-icon');
+      icon.innerHTML = !playing ? '&#10074;&#10074;' : '&#9654;';
+    }
+
+    function toggleReelMute(btn) {
+      const muted = btn.dataset.muted === 'true';
+      btn.dataset.muted = String(!muted);
+      btn.textContent = !muted ? 'Muted' : 'Sound On';
+    }
+
+    function scrollCarousel(id, dir) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.scrollBy({ left: dir * 340, behavior: 'smooth' });
+    }
+
+    // =====================================================================
+    // GALLERY FILTERING & LIGHTBOX
+    // =====================================================================
+    let activeCategory = 'All';
+    let filteredGallery = [...GALLERY_ITEMS];
+    let lightboxIndex = 0;
+
+    function renderGalleryFilters() {
+      const wrap = document.getElementById('gallery-filters');
+      wrap.innerHTML = GALLERY_CATEGORIES.map((cat) => {
+        const active = cat === activeCategory;
+        return `<button type="button" onclick="setGalleryCategory('${cat}')" class="px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition ${
+          active
+            ? 'bg-terracotta text-ivory shadow-sm'
+            : 'bg-ivory border border-champagne/40 text-espresso hover:bg-beige'
+        }">${cat}</button>`;
+      }).join('');
+    }
+
+    function setGalleryCategory(cat) {
+      activeCategory = cat;
+      filteredGallery = cat === 'All' ? [...GALLERY_ITEMS] : GALLERY_ITEMS.filter((g) => g.category === cat);
+      renderGalleryFilters();
+      renderGalleryMasonry();
+    }
+
+    function renderGalleryMasonry() {
+      const grid = document.getElementById('gallery-masonry');
+      grid.innerHTML = filteredGallery.map((item, idx) => `
+        <figure onclick="openLightbox(${idx})" class="masonry-item group cursor-pointer rounded-2xl overflow-hidden bg-ivory border border-champagne/25 shadow-sm hover:shadow-xl transition">
+          <div class="overflow-hidden relative ${item.heightClass}">
+            <img src="${item.image}" alt="${item.title}" onerror="applyImageFallback(this, '${item.title}')" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+          </div>
+          <figcaption class="p-4 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] uppercase tracking-widest text-antique font-semibold">${item.category}</p>
+              <h3 class="font-serif text-xl text-espresso">${item.title}</h3>
+            </div>
+            <span class="text-champagne text-lg">&nearr;</span>
+          </figcaption>
+        </figure>
+      `).join('');
+    }
+
+    function openLightbox(index) {
+      lightboxIndex = index;
+      updateLightbox();
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+    }
+
+    function stepLightbox(delta) {
+      if (!filteredGallery.length) return;
+      lightboxIndex = (lightboxIndex + delta + filteredGallery.length) % filteredGallery.length;
+      updateLightbox();
+    }
+
+    function updateLightbox() {
+      const item = filteredGallery[lightboxIndex];
+      if (!item) return;
+      document.getElementById('lightbox-img').src = item.image;
+      document.getElementById('lightbox-img').alt = item.title;
+      document.getElementById('lightbox-category').textContent = item.category;
+      document.getElementById('lightbox-title').textContent = item.title;
+      document.getElementById('lightbox-counter').textContent = `${lightboxIndex + 1} / ${filteredGallery.length}`;
+    }
+
+    // =====================================================================
+    // AVAILABILITY CALENDAR & FORMS
+    // =====================================================================
+    let calYear, calMonth, selectedDateStr = '';
+
+    function initCalendar() {
+      const now = new Date();
+      calYear = now.getFullYear();
+      calMonth = now.getMonth();
+      renderCalendar();
+    }
+
+    function changeMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    }
+
+    function getDemoDateStatus(year, month, day) {
+      const seed = (year * 31 + month * 7 + day) % 7;
+      if (seed === 0) return 'reserved';
+      if (seed === 2 || seed === 5) return 'inquiry';
+      return 'available';
+    }
+
+    function renderCalendar() {
+      const label = document.getElementById('calendar-month-label');
+      const grid = document.getElementById('calendar-grid');
+      const dateObj = new Date(calYear, calMonth, 1);
+      label.textContent = dateObj.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+      const firstDay = dateObj.getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      let html = '';
+
+      for (let i = 0; i < firstDay; i++) {
+        html += `<div class="h-11"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const status = getDemoDateStatus(calYear, calMonth, d);
+        const isSelected = selectedDateStr === iso;
+
+        let cls = 'bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100';
+        if (status === 'inquiry') cls = 'bg-champagne/20 text-espresso border-champagne/50 hover:bg-champagne/35';
+        if (status === 'reserved') cls = 'bg-espresso/15 text-espresso/55 border-espresso/20 cursor-not-allowed';
+        if (isSelected) cls += ' ring-2 ring-terracotta font-bold';
+
+        html += `
+          <button
+            type="button"
+            ${status === 'reserved' ? 'disabled' : ''}
+            onclick="selectCalendarDate('${iso}', '${status}')"
+            class="h-11 rounded-xl border text-sm flex flex-col items-center justify-center transition ${cls}"
+            title="${iso} - ${status}"
+          >
+            <span>${d}</span>
+          </button>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function selectCalendarDate(iso, status) {
+      selectedDateStr = iso;
+      document.getElementById('selected-date-display').textContent = `${iso} (${status === 'inquiry' ? 'Inquiry Required' : 'Available for Inquiry'})`;
+      renderCalendar();
+      const msg = `Hello Senthur Events, I would like to check availability for ${iso} in Erode.`;
+      document.getElementById('availability-whatsapp-followup').href = buildWhatsAppUrl(msg);
+    }
+
+    document.getElementById('availability-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('a-name').value.trim();
+      const phone = document.getElementById('a-phone').value.trim();
+      const type = document.getElementById('a-type').value;
+      const location = document.getElementById('a-location').value.trim();
+      const notes = document.getElementById('a-notes').value.trim();
+      const fb = document.getElementById('availability-feedback');
+
+      if (!selectedDateStr || !name || phone.length < 7 || !location) {
+        fb.className = 'rounded-xl p-4 mb-5 text-sm bg-terracotta/15 border border-terracotta text-terracotta font-medium';
+        fb.textContent = 'Please select a date on the calendar and fill in your name, phone number, and event location.';
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      const inquiryPayload = { selectedDateStr, name, phone, type, location, notes, submittedAt: new Date().toISOString() };
+      try {
+        const existing = JSON.parse(localStorage.getItem('senthur_availability_inquiries') || '[]');
+        existing.push(inquiryPayload);
+        localStorage.setItem('senthur_availability_inquiries', JSON.stringify(existing));
+      } catch (_) {}
+
+      const waMsg = `Hello Senthur Events, I submitted an availability inquiry for ${selectedDateStr} (${type}) at ${location}. Name: ${name}, Phone: ${phone}.`;
+      document.getElementById('availability-whatsapp-followup').href = buildWhatsAppUrl(waMsg);
+
+      fb.className = 'rounded-xl p-4 mb-5 text-sm bg-emerald-50 border border-emerald-400 text-emerald-950';
+      fb.innerHTML = `<strong>Inquiry Recorded:</strong> Thank you, ${name}. Your provisional request for <strong>${selectedDateStr}</strong> (${type}) has been saved for review. Use WhatsApp Follow-up for faster coordination.`;
+      fb.classList.remove('hidden');
+    });
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('c-name').value.trim();
+      const phone = document.getElementById('c-phone').value.trim();
+      const email = document.getElementById('c-email').value.trim();
+      const message = document.getElementById('c-message').value.trim();
+      const fb = document.getElementById('contact-feedback');
+
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!name || phone.length < 7 || !emailValid || !message) {
+        fb.className = 'rounded-xl px-4 py-3 text-sm font-medium bg-terracotta/15 border border-terracotta text-terracotta';
+        fb.textContent = 'Please provide a valid name, phone number, email address, and message.';
+        fb.classList.remove('hidden');
+        return;
+      }
+
+      fb.className = 'rounded-xl px-4 py-3 text-sm font-medium bg-emerald-50 border border-emerald-400 text-emerald-950';
+      fb.textContent = `Thank you, ${name}. Your inquiry has been prepared for Senthur Events. You can also call +91 95785 47696 directly.`;
+      fb.classList.remove('hidden');
+      e.target.reset();
+    });
+
+    // =====================================================================
+    // SCROLL REVEALS & PARALLAX
+    // =====================================================================
+    function triggerReveals() {
+      const els = document.querySelectorAll('.reveal');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        els.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      els.forEach((el) => observer.observe(el));
+    }
+
+    window.addEventListener('scroll', () => {
+      updateHeaderStyle();
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const y = Math.min(window.scrollY * 0.14, 70);
+      document.querySelectorAll('[data-parallax]').forEach((el) => {
+        el.style.transform = `translate3d(0, ${y}px, 0) scale(1.05)`;
+      });
+    }, { passive: true });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        toggleMobileDrawer(false);
+      }
+    });
+
+    // Boot
+    (function boot() {
+      const waUrl = buildWhatsAppUrl();
+      ['drawer-whatsapp-link', 'cta-whatsapp-link', 'contact-whatsapp-link', 'footer-whatsapp-link', 'floating-whatsapp', 'availability-whatsapp-followup']
+        .forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.href = waUrl;
+        });
+
+      ['contact-facebook-link', 'footer-facebook-link', 'floating-facebook']
+        .forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.href = CONFIG.facebookUrl;
+        });
+
+      document.getElementById('copyright-year').textContent = new Date().getFullYear();
+
+      renderServices();
+      renderReels();
+      renderGalleryFilters();
+      renderGalleryMasonry();
+      initCalendar();
+      triggerReveals();
+    })();
+  </script>
+</body>
+</html>
